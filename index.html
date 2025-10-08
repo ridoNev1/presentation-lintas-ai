@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lintas Ai - Platform Ekspor Digital Berbasis AI</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        overflow: hidden;
+        background-color: #f5f5f5;
+      }
+      .presentation-container {
+        width: 1280px;
+        min-height: 720px;
+        margin: 0 auto;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .slide {
+        width: 1280px;
+        min-height: 720px;
+        position: relative;
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+      }
+      .slide.active {
+        display: flex;
+      }
+      .navigation {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 100;
+        align-items: center;
+      }
+      .nav-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .nav-dot.active {
+        background-color: #14b8a6;
+        transform: scale(1.2);
+      }
+      .nav-button {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+      }
+      .nav-button:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+
+      /* Slide 1 - Cover */
+      .slide-1 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.9),
+          rgba(251, 113, 133, 0.9)
+        );
+        color: white;
+      }
+      .background-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: -1;
+        opacity: 0.2;
+      }
+      .content {
+        display: flex;
+        height: 100%;
+      }
+      .left-content {
+        width: 60%;
+        padding-left: 70px;
+        padding-right: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .right-content {
+        width: 40%;
+        padding-left: 20px;
+        padding-right: 70px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .title {
+        font-size: 64px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+      .subtitle {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+      .features {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 25px;
+        backdrop-filter: blur(5px);
+      }
+      .feature-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .feature-item:last-child {
+        margin-bottom: 0;
+      }
+      .feature-icon {
+        margin-right: 12px;
+        color: #fb7185;
+      }
+      .feature-text {
+        font-size: 18px;
+        font-weight: 500;
+      }
+
+      /* Slide 2 - Pengertian & Problem Statement */
+      .slide-2 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.05),
+          rgba(251, 113, 133, 0.05)
+        );
+        color: #333;
+      }
+      .header {
+        padding: 40px 70px 20px;
+      }
+      .slide-title {
+        font-size: 40px;
+        font-weight: 700;
+        color: #14b8a6;
+        margin-bottom: 10px;
+      }
+      .slide-content {
+        display: flex;
+        flex-grow: 1;
+        padding: 0 70px 40px;
+        gap: 30px;
+      }
+      .left-content {
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+      }
+      .right-content {
+        width: 60%;
+        display: flex;
+        flex-direction: column;
+      }
+      .definition-box {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 25px;
+        margin-bottom: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .definition-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #14b8a6;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+      }
+      .definition-title i {
+        font-size: 28px;
+        margin-right: 10px;
+      }
+      .definition-text {
+        font-size: 20px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+      .highlight {
+        color: #fb7185;
+        font-weight: 600;
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: auto;
+      }
+      .feature {
+        background: rgba(20, 184, 166, 0.1);
+        border-radius: 12px;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+      }
+      .feature-icon {
+        color: #14b8a6;
+        margin-right: 12px;
+        font-size: 24px;
+      }
+      .feature-text {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .problems-container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        flex-grow: 1;
+      }
+      .problems-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #fb7185;
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+      }
+      .problems-title i {
+        font-size: 28px;
+        margin-right: 10px;
+      }
+      .problem-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex: 1;
+      }
+      .problem-icon {
+        width: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(251, 113, 133, 0.1);
+      }
+      .problem-icon i {
+        font-size: 40px;
+        color: #fb7185;
+      }
+      .problem-content {
+        flex-grow: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .problem-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: #fb7185;
+        margin-bottom: 8px;
+      }
+      .problem-description {
+        font-size: 16px;
+        line-height: 1.4;
+        color: #555;
+      }
+      .problem-highlight {
+        font-weight: 600;
+        color: #333;
+      }
+      .problem-card:nth-child(2) .problem-icon {
+        background: rgba(20, 184, 166, 0.1);
+      }
+      .problem-card:nth-child(2) .problem-icon i {
+        color: #14b8a6;
+      }
+      .problem-card:nth-child(2) .problem-title {
+        color: #14b8a6;
+      }
+      .problem-card:nth-child(3) .problem-icon {
+        background: rgba(251, 113, 133, 0.1);
+      }
+      .problem-card:nth-child(3) .problem-icon i {
+        color: #fb7185;
+      }
+      .problem-card:nth-child(3) .problem-title {
+        color: #fb7185;
+      }
+
+      /* Slide 3 - Target User Persona & Main Pain Points */
+      .slide-3 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.05),
+          rgba(251, 113, 133, 0.05)
+        );
+        color: #333;
+      }
+      .personas-container {
+        display: flex;
+        gap: 20px;
+        flex-grow: 1;
+      }
+      .persona-card {
+        flex: 1;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .persona-header {
+        padding: 20px;
+      }
+      .persona-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .persona-icon i {
+        font-size: 32px;
+        color: white;
+      }
+      .persona-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #333;
+      }
+      .persona-subtitle {
+        font-size: 16px;
+        color: #666;
+        margin-top: 4px;
+      }
+      .persona-content {
+        padding: 0 20px 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .pain-points-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #555;
+      }
+      .pain-point {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+      .pain-point i {
+        font-size: 20px;
+        margin-right: 10px;
+        color: #fb7185;
+        flex-shrink: 0;
+      }
+      .pain-point-text {
+        font-size: 16px;
+        line-height: 1.4;
+        color: #555;
+      }
+      .persona-1 .persona-icon {
+        background: #14b8a6;
+      }
+      .persona-2 .persona-icon {
+        background: #fb7185;
+      }
+      .persona-3 .persona-icon {
+        background: #14b8a6;
+      }
+
+      /* Slide 4 - Value Proposition */
+      .slide-4 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.05),
+          rgba(251, 113, 133, 0.05)
+        );
+        color: #333;
+      }
+      .solutions-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex-grow: 1;
+      }
+      .solution-row {
+        display: flex;
+        gap: 16px;
+        flex: 1;
+      }
+      .solution-card {
+        flex: 1;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .solution-header {
+        padding: 16px;
+        background: rgba(20, 184, 166, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .solution-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #14b8a6;
+      }
+      .solution-icon i {
+        font-size: 24px;
+        color: white;
+      }
+      .solution-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+      }
+      .solution-content {
+        padding: 16px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .problem {
+        font-size: 16px;
+        font-weight: 500;
+        color: #fb7185;
+        margin-bottom: 8px;
+      }
+      .solution {
+        font-size: 16px;
+        line-height: 1.4;
+        color: #555;
+        margin-bottom: 12px;
+      }
+      .value {
+        font-size: 16px;
+        font-weight: 600;
+        color: #14b8a6;
+        display: flex;
+        align-items: center;
+        margin-top: auto;
+      }
+      .value i {
+        font-size: 20px;
+        margin-right: 8px;
+        color: #14b8a6;
+      }
+      .solution-card:nth-child(2) .solution-header {
+        background: rgba(251, 113, 133, 0.1);
+      }
+      .solution-card:nth-child(2) .solution-icon {
+        background: #fb7185;
+      }
+      .solution-card:nth-child(3) .solution-header {
+        background: rgba(20, 184, 166, 0.1);
+      }
+      .solution-card:nth-child(3) .solution-icon {
+        background: #14b8a6;
+      }
+      .solution-card:nth-child(4) .solution-header {
+        background: rgba(251, 113, 133, 0.1);
+      }
+      .solution-card:nth-child(4) .solution-icon {
+        background: #fb7185;
+      }
+      .solution-card:nth-child(5) .solution-header {
+        background: rgba(20, 184, 166, 0.1);
+      }
+      .solution-card:nth-child(5) .solution-icon {
+        background: #14b8a6;
+      }
+
+      /* Slide 5 - Business Model Canvas */
+      .slide-5 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.05),
+          rgba(251, 113, 133, 0.05)
+        );
+        color: #333;
+      }
+      .bmc-container {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        flex-grow: 1;
+      }
+      .bmc-row {
+        display: flex;
+        gap: 16px;
+        flex: 1;
+      }
+      .bmc-box {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+      }
+      .bmc-box::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 6px;
+        height: 100%;
+      }
+      .bmc-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+      }
+      .bmc-title i {
+        font-size: 22px;
+        margin-right: 8px;
+      }
+      .bmc-content {
+        font-size: 16px;
+        line-height: 1.4;
+        color: #555;
+      }
+      .bmc-item {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 8px;
+      }
+      .bmc-item i {
+        font-size: 16px;
+        margin-right: 8px;
+        color: #fb7185;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .bmc-item-text {
+        flex: 1;
+      }
+
+      /* Key Partners */
+      .key-partners {
+        flex: 1;
+      }
+      .key-partners::before {
+        background: #14b8a6;
+      }
+      .key-partners .bmc-title i {
+        color: #14b8a6;
+      }
+
+      /* Key Activities */
+      .key-activities {
+        flex: 1;
+      }
+      .key-activities::before {
+        background: #fb7185;
+      }
+      .key-activities .bmc-title i {
+        color: #fb7185;
+      }
+
+      /* Value Proposition */
+      .value-proposition {
+        flex: 1;
+      }
+      .value-proposition::before {
+        background: #14b8a6;
+      }
+      .value-proposition .bmc-title i {
+        color: #14b8a6;
+      }
+
+      /* Customer Relationships */
+      .customer-relationships {
+        flex: 1;
+      }
+      .customer-relationships::before {
+        background: #fb7185;
+      }
+      .customer-relationships .bmc-title i {
+        color: #fb7185;
+      }
+
+      /* Customer Segments */
+      .customer-segments {
+        flex: 1;
+      }
+      .customer-segments::before {
+        background: #14b8a6;
+      }
+      .customer-segments .bmc-title i {
+        color: #14b8a6;
+      }
+
+      /* Channels */
+      .channels {
+        flex: 1;
+      }
+      .channels::before {
+        background: #fb7185;
+      }
+      .channels .bmc-title i {
+        color: #fb7185;
+      }
+
+      /* Key Resources */
+      .key-resources {
+        flex: 1;
+      }
+      .key-resources::before {
+        background: #14b8a6;
+      }
+      .key-resources .bmc-title i {
+        color: #14b8a6;
+      }
+
+      /* Cost Structure */
+      .cost-structure {
+        flex: 1;
+      }
+      .cost-structure::before {
+        background: #fb7185;
+      }
+      .cost-structure .bmc-title i {
+        color: #fb7185;
+      }
+
+      /* Revenue Streams */
+      .revenue-streams {
+        flex: 1;
+      }
+      .revenue-streams::before {
+        background: #14b8a6;
+      }
+      .revenue-streams .bmc-title i {
+        color: #14b8a6;
+      }
+
+      /* Slide 6 - Monetization Plan */
+      .slide-6 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.05),
+          rgba(251, 113, 133, 0.05)
+        );
+        color: #333;
+      }
+      .revenue-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        flex-grow: 1;
+      }
+      .revenue-row {
+        display: flex;
+        gap: 20px;
+        flex: 1;
+      }
+      .revenue-card {
+        flex: 1;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+      .revenue-header {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .revenue-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .revenue-icon i {
+        font-size: 32px;
+        color: white;
+      }
+      .revenue-title {
+        font-size: 22px;
+        font-weight: 600;
+        color: #333;
+      }
+      .revenue-content {
+        padding: 0 20px 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .revenue-description {
+        font-size: 18px;
+        line-height: 1.4;
+        color: #555;
+        margin-bottom: 15px;
+      }
+      .revenue-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: #14b8a6;
+        margin-top: auto;
+        display: flex;
+        align-items: center;
+      }
+      .revenue-value i {
+        font-size: 24px;
+        margin-right: 10px;
+        color: #14b8a6;
+      }
+      .revenue-card:nth-child(1) .revenue-icon {
+        background: #14b8a6;
+      }
+      .revenue-card:nth-child(2) .revenue-icon {
+        background: #fb7185;
+      }
+      .revenue-card:nth-child(3) .revenue-icon {
+        background: #14b8a6;
+      }
+      .revenue-card:nth-child(4) .revenue-icon {
+        background: #fb7185;
+      }
+      .revenue-card:nth-child(5) .revenue-icon {
+        background: #14b8a6;
+      }
+
+      /* Slide 7 - Kesimpulan/USP */
+      .slide-7 {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.9),
+          rgba(251, 113, 133, 0.9)
+        );
+        color: white;
+      }
+      .usp-container {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 30px;
+        backdrop-filter: blur(5px);
+      }
+      .usp-title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+      }
+      .usp-title i {
+        font-size: 32px;
+        margin-right: 12px;
+      }
+      .usp-text {
+        font-size: 20px;
+        line-height: 1.5;
+      }
+      .usp-highlight {
+        font-weight: 700;
+        font-size: 22px;
+        color: #ffd700;
+      }
+      .process-flow {
+        display: flex;
+        align-items: center;
+        margin-top: 40px;
+        width: 80vw;
+      }
+      .process-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 125px;
+      }
+      .process-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+      .process-icon i {
+        font-size: 30px;
+        color: white;
+      }
+      .process-text {
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .process-arrow {
+        margin: 0 10px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+    </style>
+  </head>
+  <body style="background: #333">
+    <div class="presentation-container">
+      <!-- Slide 1: Cover -->
+      <div
+        class="slide slide-1 active"
+        style="justify-content: center; align-items: center"
+      >
+        <img
+          src="https://sfile.chatglm.cn/images-ppt/96c1949cc0ed.jpg"
+          alt="AI Technology Background"
+          class="background-image"
+        />
+        <div class="content">
+          <div class="left-content">
+            <h1 class="title">Lintas Ai</h1>
+            <p class="subtitle">Platform Ekspor Digital Pertama Berbasis AI</p>
+          </div>
+          <div class="right-content">
+            <div class="features">
+              <div class="feature-item">
+                <i class="material-icons feature-icon">search</i>
+                <span class="feature-text">AI Buyer Matching</span>
+              </div>
+              <div class="feature-item">
+                <i class="material-icons feature-icon">description</i>
+                <span class="feature-text">Automated Export Documents</span>
+              </div>
+              <div class="feature-item">
+                <i class="material-icons feature-icon">public</i>
+                <span class="feature-text">Global Market Access</span>
+              </div>
+              <div class="feature-item">
+                <i class="material-icons feature-icon">speed</i>
+                <span class="feature-text">10x Faster Export Process</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Pengertian & Problem Statement -->
+      <div class="slide slide-2">
+        <div class="header">
+          <h1 class="slide-title">Pengertian & Problem Statement</h1>
+        </div>
+        <div class="slide-content">
+          <div class="left-content">
+            <div class="definition-box">
+              <h3 class="definition-title">
+                <i class="material-icons">lightbulb</i>
+                Apa itu Lintas Ai?
+              </h3>
+              <p class="definition-text">
+                Platform ekspor digital
+                <span class="highlight">pertama</span> yang mengintegrasikan AI
+                pada:
+              </p>
+              <div class="features-grid">
+                <div class="feature">
+                  <i class="material-icons feature-icon">category</i>
+                  <span class="feature-text">Customs Classifier</span>
+                </div>
+                <div class="feature">
+                  <i class="material-icons feature-icon">people</i>
+                  <span class="feature-text">Buyer Matching</span>
+                </div>
+                <div class="feature">
+                  <i class="material-icons feature-icon">support_agent</i>
+                  <span class="feature-text">CRM</span>
+                </div>
+                <div class="feature">
+                  <i class="material-icons feature-icon">description</i>
+                  <span class="feature-text">Dokumen Ekspor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="right-content">
+            <h3 class="problems-title">
+              <i class="material-icons">error_outline</i>
+              3 Masalah Besar Ekspor di Indonesia
+            </h3>
+            <div class="problems-container">
+              <div class="problem-card">
+                <div class="problem-icon">
+                  <i class="material-icons">public_off</i>
+                </div>
+                <div class="problem-content">
+                  <h4 class="problem-title">Akses Pasar Global Terbatas</h4>
+                  <p class="problem-description">
+                    UMKM dan eksportir
+                    <span class="problem-highlight"
+                      >sulit menjangkau buyer internasional</span
+                    >
+                    karena tidak memiliki kanal digital yang kredibel
+                  </p>
+                </div>
+              </div>
+
+              <div class="problem-card">
+                <div class="problem-icon">
+                  <i class="material-icons">money_off</i>
+                </div>
+                <div class="problem-content">
+                  <h4 class="problem-title">Proses Ekspor Rumit & Mahal</h4>
+                  <p class="problem-description">
+                    Pembuatan dokumen, pencarian HS Code, hingga logistik masih
+                    <span class="problem-highlight"
+                      >bergantung pada forwarder konvensional</span
+                    >
+                  </p>
+                </div>
+              </div>
+
+              <div class="problem-card">
+                <div class="problem-icon">
+                  <i class="material-icons">sync_problem</i>
+                </div>
+                <div class="problem-content">
+                  <h4 class="problem-title">
+                    Kurangnya Transparansi & Integrasi
+                  </h4>
+                  <p class="problem-description">
+                    <span class="problem-highlight"
+                      >Tidak ada platform yang menyatukan</span
+                    >
+                    seluruh proses — dari pencarian buyer hingga pengiriman
+                    barang
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Target User Persona & Main Pain Points -->
+      <div class="slide slide-3">
+        <div class="header">
+          <h1 class="slide-title">Target User Persona & Main Pain Points</h1>
+        </div>
+        <div class="slide-content">
+          <div class="personas-container">
+            <div class="persona-card persona-1">
+              <div class="persona-header">
+                <div class="persona-icon">
+                  <i class="material-icons">business</i>
+                </div>
+                <div>
+                  <h3 class="persona-title">Eksportir / UMKM</h3>
+                  <p class="persona-subtitle">Pemilik usaha kecil-menengah</p>
+                </div>
+              </div>
+              <div class="persona-content">
+                <h4 class="pain-points-title">Pain Points</h4>
+                <div class="pain-point">
+                  <i class="material-icons">search_off</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Tidak tahu cara mencari</span> buyer
+                    luar negeri
+                  </p>
+                </div>
+                <div class="pain-point">
+                  <i class="material-icons">help_outline</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Tidak paham proses ekspor</span> dan
+                    dokumen
+                  </p>
+                </div>
+
+                <div class="pain-point">
+                  <i class="material-icons">money_off</i>
+                  <p class="pain-point-text">
+                    <span class="highlight"
+                      >Proses dan Biaya tidak transparan</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="persona-card persona-2">
+              <div class="persona-header">
+                <div class="persona-icon">
+                  <i class="material-icons">local_shipping</i>
+                </div>
+                <div>
+                  <h3 class="persona-title">Perusahaan Forwarder</h3>
+                  <p class="persona-subtitle">
+                    Perusahaan transportasi laut/darat
+                  </p>
+                </div>
+              </div>
+              <div class="persona-content">
+                <h4 class="pain-points-title">Pain Points</h4>
+                <div class="pain-point">
+                  <i class="material-icons">person_search</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Sulit mendapatkan klien baru</span>
+                  </p>
+                </div>
+                <div class="pain-point">
+                  <i class="material-icons">devices</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Belum punya kanal digital</span>
+                    untuk promosi
+                  </p>
+                </div>
+                <div class="pain-point">
+                  <i class="material-icons">description</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Proses dokumentasi lambat</span> dan
+                    manual
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="persona-card persona-3">
+              <div class="persona-header">
+                <div class="persona-icon">
+                  <i class="material-icons">shopping_cart</i>
+                </div>
+                <div>
+                  <h3 class="persona-title">Buyer Internasional</h3>
+                  <p class="persona-subtitle">
+                    Perusahaan luar negeri yang mencari supplier Indonesia
+                  </p>
+                </div>
+              </div>
+              <div class="persona-content">
+                <h4 class="pain-points-title">Pain Points</h4>
+                <div class="pain-point">
+                  <i class="material-icons">verified_user</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Sulit menemukan supplier</span>
+                    terpercaya
+                  </p>
+                </div>
+                <div class="pain-point">
+                  <i class="material-icons">category</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Tidak punya akses katalog</span>
+                    produk ekspor Indonesia
+                  </p>
+                </div>
+                <div class="pain-point">
+                  <i class="material-icons">chat</i>
+                  <p class="pain-point-text">
+                    <span class="highlight">Tidak ada platform komunikasi</span>
+                    langsung dengan eksportir
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Value Proposition -->
+      <div class="slide slide-4">
+        <div class="header">
+          <h1 class="slide-title">Value Proposition (Solution → Problem)</h1>
+        </div>
+        <div class="slide-content">
+          <div class="solutions-container">
+            <div class="solution-row">
+              <div class="solution-card">
+                <div class="solution-header">
+                  <div class="solution-icon">
+                    <i class="material-icons">search</i>
+                  </div>
+                  <h3 class="solution-title">AI Buyer Scrapping</h3>
+                </div>
+                <div class="solution-content">
+                  <p class="problem">
+                    Eksportir sulit menemukan buyer luar negeri
+                  </p>
+                  <p class="solution">
+                    Lintas Ai mencari perusahaan pembeli, email, dan data
+                    transaksi lama dari sumber global
+                  </p>
+                  <div class="value">
+                    <i class="material-icons">check_circle</i>
+                    <span>Akses langsung ke database buyer internasional</span>
+                  </div>
+                </div>
+              </div>
+              <div class="solution-card">
+                <div class="solution-header">
+                  <div class="solution-icon">
+                    <i class="material-icons">storefront</i>
+                  </div>
+                  <h3 class="solution-title">Website Generator</h3>
+                </div>
+                <div class="solution-content">
+                  <p class="problem">Sulit memasarkan produk ekspor</p>
+                  <p class="solution">
+                    Pameran Digital Otomatis – HS Code → auto-generate web
+                    showcase produk eksportir
+                  </p>
+                  <div class="value">
+                    <i class="material-icons">check_circle</i>
+                    <span
+                      >Produk klien tampil profesional seperti pameran
+                      online</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="solution-row">
+              <div class="solution-card">
+                <div class="solution-header">
+                  <div class="solution-icon">
+                    <i class="material-icons">description</i>
+                  </div>
+                  <h3 class="solution-title">AI Document Generator</h3>
+                </div>
+                <div class="solution-content">
+                  <p class="problem">Dokumen ekspor mahal & rumit</p>
+                  <p class="solution">
+                    Pembuatan dokumen otomatis (invoice, PEB, COO, pajak) tanpa
+                    jasa forwarder
+                  </p>
+                  <div class="value">
+                    <i class="material-icons">check_circle</i>
+                    <span>Proses dokumen 10x lebih cepat & hemat biaya</span>
+                  </div>
+                </div>
+              </div>
+              <div class="solution-card">
+                <div class="solution-header">
+                  <div class="solution-icon">
+                    <i class="material-icons">chat</i>
+                  </div>
+                  <h3 class="solution-title">AI Telemarketing & Chat</h3>
+                </div>
+                <div class="solution-content">
+                  <p class="problem">Komunikasi buyer lambat</p>
+                  <p class="solution">
+                    Chat Room (Buyer–Eksportir–Lintas Ai) dengan auto-reply dan
+                    follow-up oleh AI
+                  </p>
+                  <div class="value">
+                    <i class="material-icons">check_circle</i>
+                    <span
+                      >Komunikasi langsung, auto-reply, follow-up oleh AI</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="solution-row">
+              <div class="solution-card">
+                <div class="solution-header">
+                  <div class="solution-icon">
+                    <i class="material-icons">dashboard</i>
+                  </div>
+                  <h3 class="solution-title">Transparansi Dashboard</h3>
+                </div>
+                <div class="solution-content">
+                  <p class="problem">Tidak ada kepercayaan antar pihak</p>
+                  <p class="solution">
+                    Dashboard + CRM + Trust Layer untuk monitoring dan tracking
+                    aktivitas ekspor
+                  </p>
+                  <div class="value">
+                    <i class="material-icons">check_circle</i>
+                    <span
+                      >Semua aktivitas ekspor tercatat digital & dapat
+                      diaudit</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Business Model Canvas -->
+      <div class="slide slide-5">
+        <div class="header">
+          <h1 class="slide-title">Business Model Canvas</h1>
+        </div>
+        <div class="slide-content">
+          <div class="bmc-container">
+            <div class="bmc-row">
+              <div class="bmc-box key-partners">
+                <h3 class="bmc-title">
+                  <i class="material-icons">handshake</i>
+                  Key Partners
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Bea Cukai</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Shipping Line</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Gudang & Trucking Partner</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Asosiasi Ekspor</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box key-activities">
+                <h3 class="bmc-title">
+                  <i class="material-icons">build</i>
+                  Key Activities
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      ><span class="highlight">AI Buyer Scraping</span></span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      ><span class="highlight"
+                        >AI Document Generator</span
+                      ></span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">CRM Automation</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Web Showcase Generator</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box value-proposition">
+                <h3 class="bmc-title">
+                  <i class="material-icons">lightbulb</i>
+                  Value Proposition
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      ><span class="highlight"
+                        >Platform ekspor digital berbasis AI</span
+                      >
+                      yang menyatukan promosi, komunikasi, dokumen, dan
+                      pengiriman barang dalam satu sistem</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box customer-relationships">
+                <h3 class="bmc-title">
+                  <i class="material-icons">people</i>
+                  Customer Relationships
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Subscription system</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Chat-AI support</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Telemarketing AI</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box customer-segments">
+                <h3 class="bmc-title">
+                  <i class="material-icons">groups</i>
+                  Customer Segments
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      ><span class="highlight">Eksportir UMKM</span></span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Buyer internasional</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Forwarder & logistik</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bmc-row">
+              <div class="bmc-box channels">
+                <h3 class="bmc-title">
+                  <i class="material-icons">share</i>
+                  Channels
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Website</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Dashboard Lintas Ai</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Pameran digital</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Asosiasi ekspor</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box key-resources">
+                <h3 class="bmc-title">
+                  <i class="material-icons">inventory</i>
+                  Key Resources
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      ><span class="highlight">AI model</span> (HS Code Finder,
+                      buyer scraping, doc automation)</span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Tim tech & business</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Database buyer global</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box cost-structure">
+                <h3 class="bmc-title">
+                  <i class="material-icons">account_balance</i>
+                  Cost Structure
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      >Pengembangan AI & database</span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      >Biaya server & API scraping</span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      >Marketing channel & partnership</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="bmc-box revenue-streams">
+                <h3 class="bmc-title">
+                  <i class="material-icons">payments</i>
+                  Revenue Streams
+                </h3>
+                <div class="bmc-content">
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      ><span class="highlight">Subscription fee</span>
+                      ($20/bulan ≈ Rp300rb)</span
+                    >
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Data monetization</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text">Komisi transaksi ekspor</span>
+                  </div>
+                  <div class="bmc-item">
+                    <i class="material-icons">check_circle</i>
+                    <span class="bmc-item-text"
+                      >Revenue sharing gudang & transportasi</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 6: Monetization Plan -->
+      <div class="slide slide-6">
+        <div class="header">
+          <h1 class="slide-title">Monetization Plan</h1>
+        </div>
+        <div class="slide-content">
+          <div class="revenue-container">
+            <div class="revenue-row">
+              <div class="revenue-card">
+                <div class="revenue-header">
+                  <div class="revenue-icon">
+                    <i class="material-icons">subscriptions</i>
+                  </div>
+                  <h3 class="revenue-title">Subscription Fee</h3>
+                </div>
+                <div class="revenue-content">
+                  <p class="revenue-description">
+                    Langganan bulanan untuk akses penuh platform
+                  </p>
+                  <div class="revenue-value">
+                    <i class="material-icons">payments</i>
+                    <span>$20/bulan (Rp300rb)</span>
+                  </div>
+                </div>
+              </div>
+              <div class="revenue-card">
+                <div class="revenue-header">
+                  <div class="revenue-icon">
+                    <i class="material-icons">description</i>
+                  </div>
+                  <h3 class="revenue-title">AI Document Generator</h3>
+                </div>
+                <div class="revenue-content">
+                  <p class="revenue-description">
+                    Biaya per dokumen ekspor yang dibuat otomatis
+                  </p>
+                  <div class="revenue-value">
+                    <i class="material-icons">payments</i>
+                    <span>Rp100–250 ribu/dokumen</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="revenue-row">
+              <div class="revenue-card">
+                <div class="revenue-header">
+                  <div class="revenue-icon">
+                    <i class="material-icons">percent</i>
+                  </div>
+                  <h3 class="revenue-title">Komisi Transaksi Ekspor</h3>
+                </div>
+                <div class="revenue-content">
+                  <p class="revenue-description">
+                    Persentase dari nilai transaksi yang berhasil
+                  </p>
+                  <div class="revenue-value">
+                    <i class="material-icons">payments</i>
+                    <span>1–2% dari transaksi</span>
+                  </div>
+                </div>
+              </div>
+              <div class="revenue-card">
+                <div class="revenue-header">
+                  <div class="revenue-icon">
+                    <i class="material-icons">handshake</i>
+                  </div>
+                  <h3 class="revenue-title">Revenue Sharing</h3>
+                </div>
+                <div class="revenue-content">
+                  <p class="revenue-description">
+                    Partnership dengan penyedia gudang & transportasi
+                  </p>
+                  <div class="revenue-value">
+                    <i class="material-icons">payments</i>
+                    <span>Fee-based partnership</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="revenue-row">
+              <div class="revenue-card">
+                <div class="revenue-header">
+                  <div class="revenue-icon">
+                    <i class="material-icons">analytics</i>
+                  </div>
+                  <h3 class="revenue-title">B2B Data Analytics</h3>
+                </div>
+                <div class="revenue-content">
+                  <p class="revenue-description">
+                    Layanan analisis tren buyer dan komoditas
+                  </p>
+                  <div class="revenue-value">
+                    <i class="material-icons">payments</i>
+                    <span>Asosiasi & lembaga keuangan</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 7: Kesimpulan/USP -->
+      <div class="slide slide-7" style="justify-content: center">
+        <img
+          src="https://sfile.chatglm.cn/images-ppt/eba62a56c7f1.jpeg"
+          alt="AI Technology Background"
+          class="background-image"
+        />
+        <div class="content">
+          <div class="left-content">
+            <h1 class="title">The New Era of Indonesian Export</h1>
+            <p class="subtitle">
+              Lintas Ai bukan sekadar aplikasi, tapi ekosistem digital ekspor
+              Indonesia
+            </p>
+
+            <div class="process-flow">
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="material-icons">category</i>
+                </div>
+                <span class="process-text">Input HS Code</span>
+              </div>
+              <i class="material-icons process-arrow">arrow_forward</i>
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="material-icons">storefront</i>
+                </div>
+                <span class="process-text">Showcase Produk</span>
+              </div>
+              <i class="material-icons process-arrow">arrow_forward</i>
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="material-icons">search</i>
+                </div>
+                <span class="process-text">Buyer Scrapping</span>
+              </div>
+              <i class="material-icons process-arrow">arrow_forward</i>
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="material-icons">chat</i>
+                </div>
+                <span class="process-text">Komunikasi</span>
+              </div>
+              <i class="material-icons process-arrow">arrow_forward</i>
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="material-icons">description</i>
+                </div>
+                <span class="process-text">Dokumen</span>
+              </div>
+              <i class="material-icons process-arrow">arrow_forward</i>
+              <div class="process-step">
+                <div class="process-icon">
+                  <i class="material-icons">local_shipping</i>
+                </div>
+                <span class="process-text">Pengiriman</span>
+              </div>
+            </div>
+          </div>
+          <div class="right-content">
+            <div class="usp-container">
+              <h3 class="usp-title">
+                <i class="material-icons">stars</i>
+                Unique Selling Proposition
+              </h3>
+              <p class="usp-text">
+                <span class="usp-highlight">Lintas Ai</span> — Bantu cari buyer,
+                buat website otomatis untuk deck presentasi ke buyer, dan urus
+                semua proses ekspor dalam satu sistem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <button class="nav-button" onclick="previousSlide()">
+        <i class="material-icons">chevron_left</i>
+      </button>
+      <div class="nav-dot active" onclick="goToSlide(1)"></div>
+      <div class="nav-dot" onclick="goToSlide(2)"></div>
+      <div class="nav-dot" onclick="goToSlide(3)"></div>
+      <div class="nav-dot" onclick="goToSlide(4)"></div>
+      <div class="nav-dot" onclick="goToSlide(5)"></div>
+      <div class="nav-dot" onclick="goToSlide(6)"></div>
+      <div class="nav-dot" onclick="goToSlide(7)"></div>
+      <button class="nav-button" onclick="nextSlide()">
+        <i class="material-icons">chevron_right</i>
+      </button>
+    </div>
+
+    <script>
+      let currentSlide = 1;
+      const totalSlides = 7;
+
+      function showSlide(n) {
+        // Hide all slides
+        const slides = document.querySelectorAll(".slide");
+        slides.forEach((slide) => slide.classList.remove("active"));
+
+        // Show the current slide
+        slides[n - 1].classList.add("active");
+
+        // Update navigation dots
+        const dots = document.querySelectorAll(".nav-dot");
+        dots.forEach((dot) => dot.classList.remove("active"));
+        dots[n - 1].classList.add("active");
+
+        currentSlide = n;
+      }
+
+      function nextSlide() {
+        if (currentSlide < totalSlides) {
+          showSlide(currentSlide + 1);
+        } else {
+          showSlide(1); // Loop back to first slide
+        }
+      }
+
+      function previousSlide() {
+        if (currentSlide > 1) {
+          showSlide(currentSlide - 1);
+        } else {
+          showSlide(totalSlides); // Loop to last slide
+        }
+      }
+
+      function goToSlide(n) {
+        showSlide(n);
+      }
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") {
+          nextSlide();
+        } else if (event.key === "ArrowLeft") {
+          previousSlide();
+        }
+      });
+
+      // Initialize the first slide
+      showSlide(1);
+    </script>
+  </body>
+</html>
